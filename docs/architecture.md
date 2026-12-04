@@ -1,15 +1,23 @@
-# Vernasta architecture
+# Arquitectura inicial
 
-## Separation of responsibilities
+Vernasta se organiza en capas para que la simulación pueda evolucionar sin quedar acoplada a Android ni al renderizador.
 
-- **graphics**: OpenGL ES rendering and camera.
-- **simulation**: world state and simulation time.
-- **agents**: individual autonomous entities and decision logic.
-- **evolution**: genomes, inheritance, mutation, and population management.
-- **storage**: persistence and lineage records.
+## Capas
 
-The simulation must not depend on OpenGL. Rendering reads simulation state but does not own it.
+- **Activity:** ciclo de vida Android y superficie de dibujo.
+- **Graphics:** OpenGL ES 2.0, cámara, shaders y representación visual.
+- **Simulation:** estado del mundo y avance temporal.
+- **Agents:** identidad y estado individual de cada habitante.
+- **Evolution:** genética, herencia, mutación y selección (por implementar).
+- **Storage:** partidas, memoria persistente y linajes (por implementar).
 
-## First milestone
+## Reglas de dependencia
 
-Render a minimal OpenGL ES 2.0 scene on Android. Then introduce a 3D mesh, camera controls, and a simulation update loop.
+1. `simulation`, `agents` y `evolution` no deben importar clases Android ni OpenGL.
+2. `GameRenderer` representa el estado; no contiene reglas de decisión de los NPC.
+3. El avance de la simulación debe poder probarse sin crear una Activity.
+4. La persistencia debe versionar sus datos para permitir cambios futuros del modelo.
+
+## Estado
+
+El renderizador actual dibuja una geometría de prueba. `World` y `Agent` son esqueletos mínimos. La siguiente etapa es definir el estado espacial y el ciclo de actualización antes de introducir memoria, aprendizaje o evolución.
