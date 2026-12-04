@@ -1,45 +1,25 @@
 # Vernasta
 
-Prototipo Android 3D en Java con OpenGL ES 2.0.
+Primera base Android de Vernasta: una aplicación Java nativa mínima que muestra un saludo.
 
-## Estado actual
+## Decisiones actuales
 
-Esta rama contiene la base compilable de la aplicación:
-- Activity Android que aloja un `GLSurfaceView`.
-- Renderizador OpenGL ES 2.0 con shaders.
-- Paquetes separados para simulación y agentes.
-- Configuración Gradle con Android Gradle Plugin 8.6.1.
-- Construcción automática del APK de depuración mediante GitHub Actions.
+- Java; no Kotlin.
+- Android SDK nativo.
+- Sin Gradle.
+- Sin bibliotecas externas.
+- Una sola Activity y un Manifest.
+- La primera versión solo comprueba que la APK se pueda construir e instalar.
 
-El triángulo de prueba es únicamente una comprobación inicial del renderizador; todavía no representa el mundo definitivo ni los agentes evolutivos.
+## Construcción directa
 
-## Requisitos para compilar localmente
+Se necesita un JDK, Android SDK (Platform y Build Tools), y las herramientas aapt2, d8, zipalign y apksigner.
 
-- JDK 17 para ejecutar Gradle/Android Gradle Plugin.
-- Android SDK con Android 35 y Build Tools 35.0.0.
-- Gradle 8.7 (el flujo de GitHub genera el Gradle Wrapper durante la compilación).
+Define ANDROID_SDK_ROOT o ANDROID_HOME con la ruta del SDK y ejecuta:
 
-Abre la carpeta raíz del repositorio como proyecto Gradle/Android en el entorno que uses. La salida de depuración es:
+    chmod +x build.sh
+    ./build.sh
 
-`app/build/outputs/apk/debug/app-debug.apk`
+La APK de depuración se genera en build/Vernasta-debug.apk.
 
-## Obtener un APK desde GitHub
-
-1. Abre la pestaña **Actions** del repositorio.
-2. Ejecuta **Android build** con **Run workflow**, o espera a que termine después de un push.
-3. Abre la ejecución completada.
-4. Descarga el artefacto **vernasta-debug-apk**.
-
-El APK de depuración es para pruebas. No es una versión firmada para publicar en una tienda.
-
-## Arquitectura prevista
-
-- `graphics/`: renderizado, cámara y shaders.
-- `simulation/`: mundo, reloj y reglas físicas.
-- `agents/`: estado, memoria y decisiones de los habitantes.
-- `evolution/`: genética, herencia, mutaciones y población.
-- `storage/`: persistencia, partidas y linajes.
-
-La simulación debe permanecer independiente de Android y OpenGL. El renderizador lee el estado del mundo, pero no decide el comportamiento de los agentes.
-
-Consulta [docs/architecture.md](docs/architecture.md).
+El proyecto no usa archivos Gradle ni dependencias descargadas. El script llama directamente a las herramientas incluidas en el Android SDK.
