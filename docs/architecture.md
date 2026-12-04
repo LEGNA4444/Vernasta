@@ -1,9 +1,9 @@
 # Arquitectura inicial
 
-Vernasta empieza deliberadamente con una sola Activity Android escrita en Java.
+Vernasta empieza con una sola Activity Android escrita en Java.
 
-- MainActivity.java: punto de entrada y pantalla de prueba.
+- MainActivity.java: muestra la pantalla inicial de prueba.
 - AndroidManifest.xml: declara la aplicación y su Activity lanzadora.
-- build.sh: compila Java, genera DEX, empaqueta y firma la APK usando directamente el Android SDK.
+- app/build.gradle: configuración mínima necesaria para que Android Code Studio reconozca y construya el módulo Android.
 
-No hay Gradle, Kotlin, AppCompat ni bibliotecas externas. La lógica de juego, gráficos y menús se incorporarán después de confirmar que esta APK mínima se construye y arranca.
+No se incluyen bibliotecas de terceros, Kotlin, AppCompat ni frameworks de interfaz. Gradle y Android Gradle Plugin se usan únicamente como herramientas de construcción exigidas por el entorno Android Code Studio. La lógica del juego y los gráficos se incorporarán después de verificar esta base.

@@ -1,14 +1,13 @@
-# Construcción sin Gradle
+# Construcción
 
-El proyecto usa las herramientas del Android SDK directamente.
+Este repositorio es un proyecto Android Gradle mínimo para Android Code Studio.
 
-Requisitos:
-- JDK compatible con las herramientas instaladas.
-- Android SDK Platform (API 24 o superior).
-- Android SDK Build Tools con aapt2, d8, zipalign y apksigner.
+- Android Gradle Plugin: 8.6.1
+- Gradle requerido por AGP: 8.7
+- JDK para ejecutar Gradle: 17
+- Compile SDK: 35
+- Minimum SDK: 24
+- Código de aplicación: Java 11
+- Dependencias externas de la aplicación: ninguna
 
-Configura ANDROID_SDK_ROOT o ANDROID_HOME y ejecuta ./build.sh desde la raíz del repositorio.
-
-El script selecciona la plataforma y Build Tools instaladas de mayor versión. Genera una APK firmada con una clave local de depuración en build/Vernasta-debug.apk.
-
-La clave es solo para pruebas. No debe usarse para publicar una versión de producción.
+Abre la carpeta raíz del repositorio en Android Code Studio y ejecuta la configuración del módulo app. El APK de depuración se genera en app/build/outputs/apk/debug/app-debug.apk.

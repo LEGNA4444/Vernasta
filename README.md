@@ -1,25 +1,14 @@
 # Vernasta
 
-Primera base Android de Vernasta: una aplicación Java nativa mínima que muestra un saludo.
+Aplicación Android mínima escrita en Java. La primera ejecución muestra "HOLA MUNDO".
 
-## Decisiones actuales
+## Proyecto
 
-- Java; no Kotlin.
-- Android SDK nativo.
-- Sin Gradle.
-- Sin bibliotecas externas.
-- Una sola Activity y un Manifest.
-- La primera versión solo comprueba que la APK se pueda construir e instalar.
+- Java nativo, sin Kotlin.
+- Android SDK y Android Gradle Plugin solo para construir la APK.
+- Sin bibliotecas de terceros ni dependencias de aplicación.
+- Una Activity, sin recursos XML adicionales.
 
-## Construcción directa
+Abre la carpeta raíz del repositorio en Android Code Studio. Usa JDK 17 para ejecutar Gradle/AGP 8.6.1. La compatibilidad del código fuente de la app es Java 11.
 
-Se necesita un JDK, Android SDK (Platform y Build Tools), y las herramientas aapt2, d8, zipalign y apksigner.
-
-Define ANDROID_SDK_ROOT o ANDROID_HOME con la ruta del SDK y ejecuta:
-
-    chmod +x build.sh
-    ./build.sh
-
-La APK de depuración se genera en build/Vernasta-debug.apk.
-
-El proyecto no usa archivos Gradle ni dependencias descargadas. El script llama directamente a las herramientas incluidas en el Android SDK.
+El APK de depuración se genera en app/build/outputs/apk/debug/app-debug.apk.
