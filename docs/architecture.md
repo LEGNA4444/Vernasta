@@ -1,9 +1,12 @@
-# Arquitectura inicial
+# Arquitectura actual
 
-Vernasta empieza con una sola Activity Android escrita en Java.
+Vernasta usa Java nativo y APIs incluidas en Android. No utiliza motores ni bibliotecas gráficas externas.
 
-- MainActivity.java: muestra la pantalla inicial de prueba.
-- AndroidManifest.xml: declara la aplicación y su Activity lanzadora.
-- app/build.gradle: configuración mínima necesaria para que Android Code Studio reconozca y construya el módulo Android.
+## Capas
+- Activity: crea la superficie OpenGL ES 2.0 y conecta su ciclo de vida con Android.
+- Renderizador: implementa GLSurfaceView.Renderer y mantiene cámara, matrices, buffers y shaders.
+- Geometría: cubo de prueba definido por vértices con posición y color.
+- Bucle gráfico: actualiza la rotación usando el tiempo transcurrido entre cuadros, sin depender de una tasa fija de FPS.
 
-No se incluyen bibliotecas de terceros, Kotlin, AppCompat ni frameworks de interfaz. Gradle y Android Gradle Plugin se usan únicamente como herramientas de construcción exigidas por el entorno Android Code Studio. La lógica del juego y los gráficos se incorporarán después de verificar esta base.
+## Siguiente trabajo
+Sustituir la geometría de prueba por el mundo y las entidades de Vernasta; después incorporar entrada táctil, cámara de juego y lógica de simulación cuando sus reglas estén definidas.

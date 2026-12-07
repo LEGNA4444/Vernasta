@@ -1,14 +1,17 @@
 # Vernasta
 
-Aplicación Android mínima escrita en Java. La primera ejecución muestra "HOLA MUNDO".
+Aplicación Android nativa escrita en Java, sin bibliotecas de terceros.
 
-## Proyecto
+## Estado actual
+- Activity Android conectada al ciclo de vida de la superficie gráfica.
+- Renderizado 3D mediante OpenGL ES 2.0.
+- Renderer independiente con shaders, buffers, cámara y matrices.
+- Prueba gráfica: cubo multicolor con rotación continua.
+- Sin Kotlin ni dependencias externas de aplicación.
 
-- Java nativo, sin Kotlin.
-- Android SDK y Android Gradle Plugin solo para construir la APK.
-- Sin bibliotecas de terceros ni dependencias de aplicación.
-- Una Activity, sin recursos XML adicionales.
+La carpeta "App que si jala" contiene el proyecto generado y probado desde VS Android. El directorio app/ conserva el esqueleto Gradle anterior.
 
-Abre la carpeta raíz del repositorio en Android Code Studio. Usa JDK 17 para ejecutar Gradle/AGP 8.6.1. La compatibilidad del código fuente de la app es Java 11.
-
-El APK de depuración se genera en app/build/outputs/apk/debug/app-debug.apk.
+## Archivos principales
+- MainActivity.java: crea la superficie OpenGL y administra pausa/reanudación.
+- VernastaRenderer.java: geometría, shaders, proyección, transformaciones y dibujo.
+- AndroidManifest.xml: declara el requisito de OpenGL ES 2.0.
